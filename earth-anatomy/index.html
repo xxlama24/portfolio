@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Anatomy case study</title>
+<meta name="claude:search" content="A portfolio case study of Earth Anatomy, a prototype that checks a plot of land in Madinah for flood risk and suitable use before building. The visitor picks a trial plot and a land use and sees the result on a drawn cross-section of the ground. In English and Arabic, with app screenshots.">
+<meta name="description" content="Earth Anatomy by Lama Aljohani: a bilingual prototype that checks a plot of land in Madinah for flood paths and suitable use before anyone builds on it.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root { color-scheme: light; --ink: #16261f; --soft: #4c5d54; --green: #0b4a32; --leaf: #1c7f50; --mint: #e3f3e9; --sand: #f7ead3; --water: #2f93c4;
+  --red: #c23b2b; --yellow: #e3a72c; --ok: #1c7f50; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.6 "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; overflow-x: clip; }
+[lang=ar] body { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif; line-height: 1.8; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.08; letter-spacing: -.02em; font-weight: 700; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
+[lang=ar] :is(h1, h2) { letter-spacing: 0; line-height: 1.35; }
+h3 { font-size: 20px; line-height: 1.35; font-weight: 600; }
+a { color: inherit; } img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+section { padding-block: clamp(52px, 7vw, 92px); }
+
+header .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+header a { text-decoration: none; font-weight: 500; padding-block: 10px; }
+header a:hover { text-decoration: underline; }
+header button { margin-inline-start: auto; font: 600 16px "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; color: var(--green); background: var(--mint); border: 0; border-radius: 10px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 28px 64px; align-items: end; padding-block: clamp(20px, 3vw, 40px) 36px; }
+.intro .name { display: flex; align-items: center; gap: 18px; }
+.intro .name img { width: clamp(60px, 7vw, 84px); }
+.intro .lead { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; margin-top: 18px; max-width: 32em; }
+.intro dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; font-size: 16px; }
+.intro dt { color: var(--soft); } .intro dd { margin: 0; font-weight: 500; }
+@media (max-width: 800px) { .intro { grid-template-columns: minmax(0, 1fr); } }
+
+/* the working cross-section */
+.lab { background: var(--sand); padding-block: 0; }
+#ground { display: block; width: 100%; height: clamp(330px, 34vw, 400px); }
+#ground text { font: 600 15px "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif; fill: var(--ink); }
+#plot { transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+#ground .dim { transition: d .7s cubic-bezier(.3, .8, .3, 1); }
+.panel { background: var(--green); color: #fff; padding-block: 30px 38px; }
+.panel .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 28px 56px; }
+fieldset { border: 0; margin: 0 0 20px; padding: 0; }
+legend, .panel label.t { display: block; padding: 0; margin-bottom: 10px; font-weight: 600; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; cursor: pointer; }
+.opts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opts span { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 4px 15px; border-radius: 10px; background: rgba(255, 255, 255, .13); font-size: 16px; }
+.opts input:checked + span { background: #fff; color: var(--green); font-weight: 600; }
+.opts input:focus-visible + span { outline: 3px solid #9fd8f3; outline-offset: 2px; }
+.opts i { width: 13px; height: 13px; flex: none; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+i.red { background: var(--red); transform: rotate(45deg) scale(.85); } i.yellow { background: var(--yellow); } i.green { background: #37a56d; border-radius: 50%; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: #fff; cursor: pointer; }
+.result { align-self: start; border-radius: 16px; padding: 22px 24px 24px; }
+.result.red { background: var(--red); color: #fff; } .result.yellow { background: var(--yellow); color: #221800; } .result.green { background: #fff; color: var(--green); }
+.result b { display: block; font-size: 30px; line-height: 1.25; }
+.result ul { margin-top: 10px; padding-inline-start: 1.15em; } .result small { display: block; margin-top: 14px; font-size: 14px; line-height: 1.5; }
+.panel .fine { grid-column: 1 / -1; font-size: 15px; color: #cfe6da; max-width: 60em; }
+@media (max-width: 800px) { .panel .wrap { grid-template-columns: minmax(0, 1fr); } .result { grid-row: 1; min-height: 205px; } }
+
+.two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 28px 72px; }
+.two p + p { margin-top: 16px; } .two p { max-width: 38em; }
+@media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); } }
+
+.mint { background: var(--mint); }
+.shots { margin-top: 36px; display: grid; gap: 28px; }
+.shots img { border-radius: 14px; border: 1px solid #cfe0d6; background: #fff; width: 100%; }
+figcaption { margin-top: 12px; font-size: 16px; color: var(--soft); max-width: 44em; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 800px) { .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; } .phones figure { flex: 0 0 68%; scroll-snap-align: start; } }
+
+.work { list-style: none; display: grid; gap: 24px; }
+.work li { padding-top: 20px; border-top: 1px solid #c9d8cf; }
+.work p { margin-top: 4px; color: var(--soft); }
+.end { background: var(--green); color: #fff; }
+.end .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 72px; }
+.end ul, .end ol { margin-top: 16px; padding-inline-start: 1.2em; display: grid; gap: 10px; }
+@media (max-width: 800px) { .end .wrap { grid-template-columns: minmax(0, 1fr); } }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.go a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; background: var(--leaf); color: #fff; }
+.go a + a { background: var(--mint); color: var(--green); } .go a:hover { filter: brightness(1.07); }
+footer { padding-block: 28px; font-size: 15px; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { #plot, #ground .dim { transition: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../index.html" data-t="back">Lama Aljohani, portfolio</a>
+  <button id="lang" type="button" lang="ar">العربية</button>
+</div></header>
+
+<main>
+<div class="wrap intro">
+  <div>
+    <div class="name"><img src="img/logo.png" alt="" width="192" height="192"><h1 data-t="title">Earth Anatomy</h1></div>
+    <p class="lead" data-t="lead">A web app that checks a plot of land in Madinah before you buy it or build on it. It shows how close the plot is to a flood path and whether your plan suits the land.</p>
+    <div class="go">
+      <a href="https://earth-anatomy-atlas.lovable.app" target="_blank" rel="noopener" data-t="open">Open the app</a>
+      <a href="https://earth-anatomy-atlas.lovable.app/dashboard" target="_blank" rel="noopener" data-t="dash">See the demo dashboard</a>
+    </div>
+  </div>
+  <dl>
+    <dt data-t="k1">Role</dt><dd data-t="v1">Solo project: idea, documents, design and build</dd>
+    <dt data-t="k2">Made in</dt><dd data-t="v2">Wamdah Tech initiative (partner: Misk), December 2026</dd>
+    <dt data-t="k3">Status</dt><dd data-t="v3">Learning prototype with trial data</dd>
+    <dt data-t="k4">Built with</dt><dd data-t="v4">Lovable (AI app builder), Google sign-in, Google Maps</dd>
+  </dl>
+</div>
+
+<div class="lab" id="try">
+  <svg id="ground" role="img" aria-labelledby="verdict"></svg>
+  <div class="panel"><div class="wrap">
+    <form id="form">
+      <fieldset><legend data-t="pick">Pick a trial plot</legend><div class="opts" id="plots"></div></fieldset>
+      <fieldset><legend data-t="use">What would you build?</legend><div class="opts" id="uses"></div></fieldset>
+      <label class="t" for="far" data-t="move">Or move the plot yourself</label>
+      <input type="range" id="far" dir="ltr" min="0" max="100" step="0.5">
+    </form>
+    <div class="result" id="result" aria-live="polite"><b id="verdict"></b><ul id="why"></ul><small data-t="warn">An illustrative first check. It is not an engineering opinion or an official decision.</small></div>
+    <p class="fine" data-t="fine">This drawing replays the app's rule and its 24 trial results, so you can try it without signing in. Distances are trial values, the picture is not to scale, and nothing here describes the real land.</p>
+  </div></div>
+</div>
+
+<section><div class="wrap two">
+  <h2 data-t="h1">The answer usually comes after the money is spent</h2>
+  <div>
+    <p data-t="p1">People who buy land ask about price, size and location. Few ask where the flood path runs. When that answer arrives after design or construction has started, fixing it costs far more.</p>
+    <p data-t="p2">The idea started from a housing project that began on land in a flood path. Earth Anatomy moves the question to the start: choose the plot, choose the use, and read one result with its reasons.</p>
+  </div>
+</div></section>
+
+<section class="mint"><div class="wrap">
+  <h2 data-t="h2">What the app does</h2>
+  <div class="shots">
+    <figure><img src="img/hero.webp" width="1400" height="869" loading="lazy" alt="Earth Anatomy home page in Arabic with a satellite view of a trial plot on Sultanah Road"><figcaption data-t="c1">The home page. Arabic comes first, English is one tap away, and a banner on every page says this is an educational demo.</figcaption></figure>
+    <div class="phones">
+      <figure><img src="img/m-home.webp" width="560" height="1262" loading="lazy" alt="Home page on a phone"><figcaption data-t="c2">Installs on a phone like an app.</figcaption></figure>
+      <figure><img src="img/m-plots.webp" width="560" height="1262" loading="lazy" alt="List of trial plots on a phone"><figcaption data-t="c3">Six trial plots placed on real Madinah locations.</figcaption></figure>
+      <figure><img src="img/m-wadi.webp" width="560" height="1262" loading="lazy" alt="List of ten Madinah wadis on a phone"><figcaption data-t="c4">Ten Madinah wadis named in the app.</figcaption></figure>
+      <figure><img src="img/m-dash.webp" width="560" height="1262" loading="lazy" alt="Demo staff dashboard on a phone"><figcaption data-t="c5">Filters by location, use and result.</figcaption></figure>
+    </div>
+    <figure><img src="img/d1.webp" width="1400" height="534" loading="lazy" alt="Demo staff dashboard: 24 trial checks, 4 red, 14 yellow, 6 green, 18 need a study before a permit"><figcaption data-t="c6">The demo staff dashboard: of 24 trial checks, 18 need a study before a permit. It ranks the riskiest locations and exports to CSV without any names.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <h2 data-t="h3">How I worked</h2>
+  <ul class="work">
+    <li><h3 data-t="w1">Wrote the documents first</h3><p data-t="x1">A product requirements document, a technical specification and a user guide, so the scope was fixed before the build.</p></li>
+    <li><h3 data-t="w2">Planned it in seven small stages</h3><p data-t="x2">Each stage had one prompt for Lovable and one check. I also defined eight acceptance tests.</p></li>
+    <li><h3 data-t="w3">Kept the rule simple and open</h3><p data-t="x3">The same plot and use always give the same colour. A red distance comes first, and the reasons are written next to the colour.</p></li>
+    <li><h3 data-t="w4">Designed for people who can't rely on colour</h3><p data-t="x4">Every colour comes with a word, in Arabic and in English.</p></li>
+    <li><h3 data-t="w5">Protected the user's data</h3><p data-t="x5">The sign-in page tells people not to enter an ID number. The Nafath button is marked as a trial and is not a real connection.</p></li>
+  </ul>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <div><h2 data-t="h4">What it is not, yet</h2><ul>
+    <li data-t="l1">The distances and results are trial data. There is no hydrological or engineering analysis.</li>
+    <li data-t="l2">It is not issued by the Madinah Region Municipality or linked to its systems.</li>
+    <li data-t="l3">The expected benefits have not been measured.</li></ul></div>
+  <div><h2 data-t="h5">What I would do next</h2><ol>
+    <li data-t="n1">Test it with land owners and buyers.</li>
+    <li data-t="n2">Replace the trial distances with wadi data from an approved source.</li>
+    <li data-t="n3">Have a specialist review the 30 m and 100 m limits.</li></ol></div>
+</div></section>
+</main>
+<footer><div class="wrap" data-t="foot">© 2026 Lama Aljohani. Satellite images in the screenshots: Google and its data providers.</div></footer>
+
+<script src="case.js"></script>
+</body>
+</html>
